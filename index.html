@@ -1489,42 +1489,6 @@
       .gallery-carousel__dots button[aria-current="true"] { width: 32px; background: transparent; }
       .gallery-carousel__dots button[aria-current="true"]::after { width: 24px; background: #f3b95f; }
     }
-
-    .condolence-banner {
-      position: fixed;
-      right: max(1rem, env(safe-area-inset-right));
-      bottom: max(1rem, env(safe-area-inset-bottom));
-      z-index: 40;
-      box-sizing: border-box;
-      width: min(22rem, calc(100% - max(1rem, env(safe-area-inset-right)) - max(1rem, env(safe-area-inset-left))));
-      padding: .875rem 3rem .875rem 1rem;
-      border: 1px solid #dfd8d0;
-      border-left: 3px solid #514b45;
-      border-radius: .75rem;
-      background: #fffdf9;
-      color: #332e29;
-      box-shadow: 0 4px 16px rgba(31, 24, 17, .14);
-      font-size: .875rem;
-      line-height: 1.5;
-    }
-    .condolence-banner p { margin: 0; }
-    .condolence-banner button {
-      position: absolute;
-      top: 2px;
-      right: 2px;
-      width: 44px;
-      height: 44px;
-      padding: 0;
-      border: 0;
-      border-radius: .5rem;
-      background: transparent;
-      color: inherit;
-      font: inherit;
-      font-size: 1.375rem;
-      cursor: pointer;
-    }
-    .condolence-banner button:hover { background: #f2ede6; }
-    .condolence-banner button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
   </style>
   <!-- Concorso: stili e illustrazione incorporati per la pubblicazione. -->
   <style id="concorso-natale-2026-styles">
@@ -2672,11 +2636,6 @@
     </div>
   </footer>
 
-  <aside id="condolence-banner" class="condolence-banner" aria-label="Messaggio di cordoglio">
-    <p>Pro Loco San Bassano APS si unisce al dolore della famiglia per la scomparsa di <strong>Cesira Bassanetti</strong>, già sindaca di San Bassano, e porge le più sentite condoglianze.</p>
-    <button id="condolence-banner-close" type="button" aria-label="Chiudi il messaggio di cordoglio"><span aria-hidden="true">×</span></button>
-  </aside>
-
   <!-- Visualizzatore immagini delle attività -->
   <div id="activity-image-modal" class="hidden fixed inset-0 z-[100] bg-black/85 p-4 sm:p-8 items-center justify-center" role="dialog" aria-modal="true" aria-label="Immagine ingrandita">
     <button id="activity-image-close" type="button" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-[#fffaf2] text-autumn-forest shadow-lg hover:bg-amber-100 transition" aria-label="Chiudi immagine">
@@ -2687,10 +2646,6 @@
 
   <!-- ================= JAVASCRIPT LOGIC ================= -->
   <script>
-    document.getElementById('condolence-banner-close').addEventListener('click', () => {
-      document.getElementById('condolence-banner').hidden = true;
-    });
-
     /* Navigazione SPA */
     function navigateTo(pageId) {
       document.querySelectorAll('.page-section').forEach(section => {
