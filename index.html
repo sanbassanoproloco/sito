@@ -203,7 +203,18 @@
           const zoom=document.createElement('button'); zoom.type='button'; zoom.className='mx-6 mt-4 text-sm font-bold text-autumn-rust self-start'; zoom.textContent='Ingrandisci locandina';
           zoom.addEventListener('click',()=>{ const modal=document.getElementById('activity-image-modal'); const large=document.getElementById('activity-image-large'); large.src=image.src; large.alt=image.alt; modal.classList.remove('hidden'); modal.classList.add('flex'); document.body.style.overflow='hidden'; document.getElementById('activity-image-close').focus(); }); image.after(zoom);
         }
-        if(e.pagina === 'serestate') {const b=document.createElement('button'); b.type='button'; b.className='m-6 text-autumn-rust font-bold'; b.textContent='Vai alla sezione dedicata'; b.onclick=()=>navigateTo('serestate');card.append(b);}
+        const concorsoNatale2026 = e.pagina === 'concorso-natale-2026' ||
+          /(?:^|\/)Natale_26\.jpeg(?:[?#]|$)/i.test(e.immagine || '') ||
+          (/\bconcorso\b.*\bnatale\b/i.test(e.titolo || '') &&
+            (e.dataInizio?.startsWith('2026-') || /\b2026\b/.test(e.titolo)));
+        if (e.pagina === 'serestate' || concorsoNatale2026) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'm-6 text-autumn-rust font-bold';
+          button.textContent = concorsoNatale2026 ? 'Vai alla pagina del concorso' : 'Vai alla sezione dedicata';
+          button.addEventListener('click', () => navigateTo(concorsoNatale2026 ? 'concorso-natale-2026' : 'serestate'));
+          card.append(button);
+        }
         grid.append(card);
       });
       if(!eventi.length) grid.innerHTML='<p class="text-autumn-muted">Al momento non ci sono attività pubblicate.</p>';
