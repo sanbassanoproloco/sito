@@ -203,10 +203,14 @@
           const zoom=document.createElement('button'); zoom.type='button'; zoom.className='mx-6 mt-4 text-sm font-bold text-autumn-rust self-start'; zoom.textContent='Ingrandisci locandina';
           zoom.addEventListener('click',()=>{ const modal=document.getElementById('activity-image-modal'); const large=document.getElementById('activity-image-large'); large.src=image.src; large.alt=image.alt; modal.classList.remove('hidden'); modal.classList.add('flex'); document.body.style.overflow='hidden'; document.getElementById('activity-image-close').focus(); }); image.after(zoom);
         }
-        const concorsoNatale2026 = e.pagina === 'concorso-natale-2026' ||
+        const concorsoNatale2025 = /(?:^|\/)concorso_decorazione_natale_2025\.png(?:[?#]|$)/i.test(e.immagine || '') ||
+          /\b2025\b/.test(e.titolo || '');
+        const concorsoNatale2026 = !concorsoNatale2025 && (
+          e.pagina === 'concorso-natale-2026' ||
           /(?:^|\/)Natale_26\.jpeg(?:[?#]|$)/i.test(e.immagine || '') ||
           (/\bconcorso\b.*\bnatale\b/i.test(e.titolo || '') &&
-            (e.dataInizio?.startsWith('2026-') || /\b2026\b/.test(e.titolo)));
+            (/\b2026\b/.test(e.titolo || '') || e.dataInizio?.startsWith('2026-12-')))
+        );
         if (e.pagina === 'serestate' || concorsoNatale2026) {
           const button = document.createElement('button');
           button.type = 'button';
