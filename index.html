@@ -81,11 +81,14 @@
   <!-- Firebase (per le Comunicazioni gestite dal pannello admin.html) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, query, where, orderBy, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getDoc, doc, getFirestore, collection, query, where, orderBy, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import { firebaseConfig } from "./firebase-config.js";
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
+    getDoc(doc(db,'avvisi','homepage')).then(snapshot=>{
+      if(snapshot.exists())window.PLNotice.open(snapshot.data());
+    }).catch(error=>{if(error.code!=='permission-denied')console.warn('Avviso non disponibile',error.code)});
 
     function escapeHtml(str) {
       const d = document.createElement('div');
@@ -3473,5 +3476,6 @@
 </script>
 <!-- ============ FINE TEMA NATALIZIO ============ -->
 
+<script src="./popup.js"></script>
 </body>
 </html>
