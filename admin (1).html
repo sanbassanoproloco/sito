@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#104c40">
+<title>Area direttivo · Pro Loco San Bassano</title>
+<style>
+:root{--g:#14624f;--gd:#0f4a3d;--ink:#17302b;--m:#64746e;--b:#e2e6e0;--bg:#f4f3ee;--soft:#f1f5f1;--gold:#c28a2e;--red:#b23b30;--r:16px;--sh:0 1px 2px #16302a0a,0 10px 28px -14px #16302a24}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:600;padding:10px;border-radius:10px;transition:background .15s,border-color .15s,transform .15s}
+button:hover{background:#ecf1ec}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+svg.i{width:19px;height:19px;flex:none}
+h1,h2,h3,p{margin:0}
+h2{font-size:18px;letter-spacing:-.4px;font-weight:700}
+small,.muted{color:var(--m)}
+[hidden]{display:none!important}
+.row{display:flex;align-items:center;gap:12px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.end{margin-left:auto}
+.primary{background:var(--g);color:#fff;padding:11px 18px}
+.primary:hover{background:var(--gd)}
+.ghost{border:1px solid var(--b);background:#fff}
+.ghost:hover{background:var(--soft);border-color:#cdd8d1}
+.danger{background:var(--red);color:#fff;padding:11px 18px}
+.danger:hover{background:#962f26}
+.sm{padding:7px 12px;font-size:13px}
+.ic{padding:8px}
+.red,#err{color:var(--red)}
+
+/* sidebar */
+aside{background:#fff;border-right:1px solid var(--b);position:fixed;inset:0 auto 0 0;width:248px;display:flex;flex-direction:column;padding:26px 16px 14px;z-index:5;overflow:auto;transition:transform .25s ease,box-shadow .25s}
+.brand{display:flex;flex-direction:column;gap:10px;margin:0 8px 30px}
+.brand img{width:64px;height:auto;display:block}
+.brand b{display:block;font:700 19px/1.1 Georgia,serif;letter-spacing:-.5px}
+.brand small{display:block;font-size:12.5px;margin-top:3px}
+.cap{font-size:10px;letter-spacing:1.6px;font-weight:700;color:#81908a;margin:0 12px 10px}
+aside button{width:100%;justify-content:flex-start;padding:11px 12px;gap:12px;color:#51645e;font-weight:500;margin-bottom:3px}
+aside nav button.active{background:#e3f1e9;color:#0b5340;font-weight:700}
+aside .n{margin-left:auto;font-size:11px;font-weight:700;background:var(--soft);color:var(--m);border-radius:20px;padding:2px 8px}
+aside .active .n{background:#fff;color:var(--g)}
+.gap{flex:1;min-height:25px}
+.profile{display:flex;gap:10px;align-items:center;border-top:1px solid var(--b);padding:16px 6px 4px;margin-top:6px}
+.profile small{display:block;margin-top:2px}
+.profile button{width:auto;margin:0 0 0 auto;padding:7px}
+.avatar{border-radius:50%;background:#dbebe2;color:#195744;font-weight:700;width:36px;height:36px;display:grid;place-items:center;flex:none}
+#veil{position:fixed;inset:0;z-index:4}
+dialog::backdrop,#veil{background:#0c2a2370;backdrop-filter:blur(3px)}
+
+/* header */
+main{margin-left:248px;min-height:100dvh}
+header{display:flex;align-items:center;gap:10px;background:#fffffff2;backdrop-filter:blur(8px);border-bottom:1px solid var(--b);height:64px;padding:0 4%;position:sticky;top:0;z-index:3;font-size:13px}
+header>span{color:var(--m)}
+header b{font-weight:700}
+.today{text-transform:capitalize}
+.tag{border:1px solid var(--b);border-radius:20px;padding:6px 12px;font-size:12px;display:flex;align-items:center;gap:7px;color:var(--g);background:#fff}
+.tag:before,.status:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor}
+.mobile{display:none}
+
+/* hero */
+.wrap{width:92%;max-width:1200px;margin:26px auto 60px}
+.hero{background:linear-gradient(115deg,#0e463a,#145343);color:#fff;border-radius:22px;position:relative;overflow:hidden;padding:34px 36px;min-height:184px;margin-bottom:18px}
+.hero>svg{position:absolute;height:100%;right:0;top:0;transition:opacity .25s}
+.intro{position:relative;z-index:1}
+.hero h1{font:400 38px/1.1 Georgia,serif;letter-spacing:-1px}
+.hero p{color:#d3e6dc;margin:9px 0 22px;max-width:390px;line-height:1.5;font-size:14.5px}
+.cta{background:#fff7e6;color:#123f34;padding:12px 18px}
+.cta:hover{background:#fff}
+.hero.compact{min-height:0;padding:24px 30px}
+.hero.compact>svg{opacity:.35}
+.hero.compact h1{font-size:30px}
+.hero.compact p{margin-bottom:16px}
+
+/* cards */
+.panel{background:#fff;border:1px solid var(--b);border-radius:var(--r);box-shadow:var(--sh)}
+.card{padding:20px 22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 18px}
+.stats>button{background:#fff;border:1px solid var(--b);border-radius:var(--r);box-shadow:var(--sh);padding:18px 20px;justify-content:flex-start;gap:14px;text-align:left;font-weight:400}
+.stats>button:hover{border-color:#9fbcae;transform:translateY(-1px)}
+.stats b{display:block;font:700 28px/1 Georgia,serif;letter-spacing:-1px;margin:3px 0 4px}
+.stats .lab{font-weight:600;font-size:13px}
+.stats .sub{font-size:12px;color:var(--m);display:block}
+.tile{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:#def1e8;color:#12654e;flex:none}
+.tile.a{background:#e5edfc;color:#4266a6}
+.tile.d{background:#fff0d6;color:#ae711a}
+.tile svg{width:21px;height:21px}
+.insights{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin:0 0 18px}
+.insights .card>.row{margin-bottom:8px}
+.ev{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px solid #edf0eb;width:100%;justify-content:flex-start;text-align:left;border-radius:0;font-weight:400}
+.ev:hover{background:none;color:var(--g)}
+.ev b{font-weight:600;display:block}
+.dbadge{width:46px;flex:none;text-align:center;border-radius:11px;background:#fff0d6;color:#8a5a12;padding:7px 0;line-height:1}
+.dbadge b{display:block;font:700 18px Georgia,serif;margin-bottom:3px}
+.dbadge span{font-size:10px;text-transform:uppercase;letter-spacing:.8px;font-weight:700}
+.nothing{color:var(--m);padding:14px 0 4px}
+.popbody{display:grid;gap:8px;margin-top:4px}
+.popbody strong{font:400 19px/1.2 Georgia,serif;overflow-wrap:anywhere}
+
+/* list */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:18px 20px}
+.tabs{display:flex;background:var(--soft);border-radius:11px;padding:3px;gap:2px}
+.tabs button{padding:7px 12px;border-radius:9px;font-size:13px;color:var(--m)}
+.tabs button:hover{background:#e6ece6}
+.tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px #0000001a}
+.tabs .cnt2{font-size:11px;opacity:.7;font-weight:700}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--b);border-radius:10px;padding:0 11px;color:var(--m);background:#fff}
+.search:focus-within{border-color:var(--g);box-shadow:0 0 0 3px #14624f22}
+.search input{padding:9px 0;width:170px;border:0;outline:0;background:none;color:var(--ink)}
+select{background:#fff;border:1px solid var(--b);border-radius:10px;padding:9px 10px;font-size:13px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) 160px 150px 126px;align-items:center;border-top:1px solid #ebeee9;padding:12px 20px;gap:10px}
+.line:not(.head):hover{background:#fafbf9}
+.head{background:#f8f9f7;color:#62736d;font-size:12px;font-weight:700;padding-top:10px;padding-bottom:10px}
+.title{justify-content:flex-start;padding:0;text-align:left;gap:13px;min-width:0;font-weight:600}
+.title:hover{background:none;color:var(--g)}
+.title>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.title small{display:block;font-size:12px;margin-top:3px;font-weight:400;overflow:hidden;text-overflow:ellipsis}
+.title .tile{width:38px;height:38px;border-radius:11px}
+.title svg{width:18px;height:18px}
+.date{font-size:13px;color:#53665f}
+.state{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:600;color:#197452}
+.state.draft{color:#966413}
+.sw{width:38px;height:22px;padding:0;border-radius:20px;background:#cbd5cf;position:relative;flex:none;display:inline-block}
+.sw:hover{background:#bcc8c1}
+.sw i{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 2px #0003}
+.sw[aria-checked=true]{background:var(--g)}
+.sw[aria-checked=true]:hover{background:var(--gd)}
+.sw[aria-checked=true] i{transform:translateX(16px)}
+.actions{display:flex;justify-content:flex-end;color:#546862}
+.actions button{padding:8px}
+.status{border-radius:22px;padding:5px 10px;font-size:12px;color:#197452;background:#e5f5ec;display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.status.draft{background:#fff3dd;color:#966413}
+.foot{padding:10px 20px;border-top:1px solid var(--b);font-size:13px;color:var(--m)}
+.empty{text-align:center;padding:42px 20px;color:var(--m);display:grid;justify-items:center;gap:10px}
+.empty svg{width:30px;height:30px;opacity:.55}
+
+/* forms & dialog */
+dialog{color:inherit;padding:24px;width:min(560px,94vw);max-height:92dvh;border:1px solid var(--b);border-radius:20px;background:#fff;box-shadow:0 30px 80px -20px #0a2a2266;overflow:auto}
+.mh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.mh h2{flex:1;font:400 25px/1.2 Georgia,serif;letter-spacing:-.5px;overflow-wrap:anywhere}
+dialog p{margin:12px 0;line-height:1.55;overflow-wrap:anywhere;white-space:pre-line}
+.fld{display:block;font-weight:600;font-size:13px;margin:0 0 15px;min-width:0}
+.lt{display:flex;justify-content:space-between;gap:8px}
+.cnt{font-weight:400;color:var(--m);font-size:12px}
+.fld input,.fld textarea{width:100%;display:block;margin-top:6px;padding:11px 12px;border:1px solid #cfd9d3;border-radius:10px;font-size:15px;font-weight:400;background:#fff;transition:border-color .15s,box-shadow .15s}
+.fld input:focus,.fld textarea:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 3px #14624f22}
+textarea{resize:vertical;min-height:110px;font-family:inherit}
+.hint{display:block;font-weight:400;color:var(--m);font-size:12px;margin-top:5px}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:38px;height:22px;border-radius:20px;background:#cbd5cf;position:relative;flex:none;margin:0;cursor:pointer;transition:background .15s}
+input[type=checkbox]::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 2px #0003}
+input[type=checkbox]:checked{background:var(--g)}
+input[type=checkbox]:checked::after{transform:translateX(16px)}
+.tog{display:flex;gap:12px;align-items:flex-start;cursor:pointer;margin:0 0 15px}
+.tog b{display:block;font-weight:600}
+.tog small{display:block;margin-top:2px;line-height:1.45}
+.tog input{margin-top:1px}
+.actions-row{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:18px}
+.option{display:flex;width:100%;justify-content:flex-start;padding:13px 14px;gap:13px;border:1px solid var(--b);margin-top:10px;border-radius:12px;font-weight:500}
+.chips{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+.chip{border-radius:22px;padding:5px 10px;font-size:12px;font-weight:600;background:var(--soft);color:#3c5a50}
+#poster{max-width:100%;max-height:220px;border-radius:12px;margin:10px 0;display:block}
+.link{display:inline-flex;align-items:center;padding:11px 16px;border-radius:10px;text-decoration:none;font-weight:600;color:inherit}
+.spin{width:22px;height:22px;border:3px solid #cfe0d7;border-top-color:var(--g);border-radius:50%;animation:sp .8s linear infinite;margin:12px 0}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* popup editor */
+.pophead{margin-bottom:14px;align-items:flex-start}
+.pophead small{display:block;margin-top:3px}
+.popgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+.popgrid .full{grid-column:1/-1}
+.stack{display:grid;gap:16px}
+.lab{font-size:11px;font-weight:700;letter-spacing:1.4px;color:#81908a;text-transform:uppercase;margin-bottom:12px}
+.live{border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--b);box-shadow:0 18px 40px -22px #0a2a2266;max-width:380px;margin:0 auto 14px}
+.lband{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:#104c40;color:#fbebc0;font:700 10px Arial,sans-serif;letter-spacing:1.6px}
+.lmain{padding:20px}
+.lmain h3{font:400 23px/1.15 Georgia,serif;margin-bottom:10px;color:#183b32;overflow-wrap:anywhere}
+.lmain p{white-space:pre-line;color:#475c56;margin:0 0 16px;overflow-wrap:anywhere;font-size:14px;line-height:1.5}
+.lbtn{display:inline-block;background:#12604d;color:#fff;font-weight:700;font-size:13px;padding:11px 15px;border-radius:9px}
+.ph{color:#a3b0aa!important}
+#popMsg{color:var(--red);margin-top:12px}
+#popWhen{display:block;text-align:center;line-height:1.5}
+
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#14392f;color:#fff;padding:12px 18px;border-radius:12px;z-index:60;display:flex;gap:10px;align-items:center;box-shadow:0 12px 30px -10px #0a2a2299;max-width:92vw}
+#toast svg{color:#8fd9b4}
+
+@media(max-width:1100px){.hero>svg{right:-90px}.stats .sub{display:none}.line{grid-template-columns:minmax(0,1fr) 130px 140px 118px}}
+@media(max-width:970px){aside{transform:translateX(-104%)}aside.open{transform:none;box-shadow:0 0 70px #0005}main{margin:0}.mobile{display:inline-flex}.insights{grid-template-columns:1fr}}
+@media(max-width:850px){.popgrid{grid-template-columns:1fr}}
+@media(max-width:750px){
+header{height:56px;gap:6px}header>span:not(.tag){display:none}.hero{margin-bottom:14px}
+.wrap{margin:16px auto 50px}.hero{padding:23px 20px;min-height:0;background:linear-gradient(110deg,#104c40,#145343)}
+.hero h1{font-size:29px}.hero p{font-size:13px;max-width:230px;margin-bottom:16px}
+.hero>svg{height:73%;top:auto;bottom:0;right:-81px;opacity:.8}
+.hero.compact>svg{opacity:.25}.hero.compact{padding:20px}.hero.compact h1{font-size:26px}
+.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#104c40 15%,transparent 90%)}
+.cta{font-size:13px;padding:11px 14px}
+.stats{gap:8px;margin:0 0 14px}.stats>button{display:block;padding:12px 10px;border-radius:13px}
+.stats .lab{font-size:clamp(10px,2.85vw,13px)}.stats b{font-size:23px}
+.stats .tile{width:30px;height:30px;border-radius:9px;margin-bottom:8px}.tile svg{width:17px;height:17px}
+.card{padding:16px}
+.toolbar{padding:14px 12px;gap:8px}.toolbar h2{width:100%}
+.search{flex:1;min-width:0}.search input{width:100%;min-width:0;font-size:16px}
+.tabs{width:100%}.tabs button{flex:1;padding:7px 6px}
+select{flex:1}
+.line{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t a" "d s";padding:13px 11px;gap:8px}
+.head{display:none}
+.title{grid-area:t;gap:10px;font-size:13px}
+.title>span:last-child{white-space:normal;overflow-wrap:anywhere}
+.actions{grid-area:a;align-self:start}
+.date{grid-area:d;margin-left:48px;font-size:12px}
+.state{grid-area:s;justify-self:end;font-size:12px}
+.foot{padding:10px 12px}
+dialog{padding:18px}.mh h2{font-size:22px}
+.live{max-width:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app" hidden>
+<div id="veil" onclick="menu(false)" hidden></div>
+<aside id="side" aria-label="Menu principale">
+<div class="brand"><img src="data:image/png;base64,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" alt="Pro Loco"><div><b>Pro Loco</b><small>San Bassano APS</small></div></div>
+<div class="cap">GESTIONE SITO</div>
+<nav id="nav" aria-label="Sezioni"></nav>
+<div class="gap"></div>
+<div id="bottom"></div>
+</aside>
+<main>
+<header id="top"></header>
+<div class="wrap">
+<section class="hero" id="hero">
+<svg viewBox="0 0 550 210" aria-hidden="true"><defs>
+<linearGradient id="fade"><stop stop-color="#104c40"/><stop offset=".55" stop-color="#104c40" stop-opacity="0"/></linearGradient>
+<g id="tree"><path fill="#092f2b" d="M-2 0V-22Q-16-22 0-82Q16-22 2-22V0"/></g>
+<g id="home"><path fill="#e1c997" d="M0 0V-35L17-50L34-35V0"/><path fill="#acac7c" d="M34 0V-35H70V0"/><path fill="#c5754c" d="M-4-34L17-53H55L74-34H33L17-48Z"/><path fill="#315247" d="M13 0V-15H21V0M14-31h6v9h-6M42-26h5v9h-5M55-26h5v9h-5"/></g>
+</defs>
+<circle cx="406" cy="82" r="52" fill="#f3c574"/><path fill="#48836b" d="M0 140Q105 80 220 119T420 112Q515 65 550 83V210H0"/><path fill="#77a17c" d="M0 198Q280 62 550 145V210H0"/>
+<g fill="none" stroke="#f7e6bd" stroke-width="1.5"><path d="M239 54q6-2 10 5q3-8 12-9M267 37q5 0 8 4q2-6 8-7M482 45q5-1 8 4q3-7 9-7"/></g>
+<use href="#home" x="195" y="156"/><use href="#home" x="438" y="157"/><use href="#tree" x="458" y="144"/><use href="#tree" x="473" y="159"/>
+<path fill="#f0d7a2" d="M344 148V59H372V148"/><path fill="#ab9c72" d="M364 59h9v89h-9"/><path fill="#cf7850" d="M340 59l18-39 18 39zM341 83h34v4h-34z"/><path stroke="#e9c991" d="M358 24V10m-5 5h10"/><path fill="#24483e" d="M350 79V69a4 4 0 0 1 8 0v10m9 0V69q2-8 4 0v10"/><circle cx="354" cy="96" r="6" fill="#fff1cd"/><path stroke="#77593f" d="M354 92v4h3"/>
+<path fill="#e4bd88" d="M290 155v-34l26-25 29 24h67v35"/><path fill="#f6dbab" d="M287 156v-32h10v-16l19-16 20 16v16h11v32"/><path fill="#bb6943" d="M290 110l26-21 77 9 23 24h-70l-30-26z"/><path fill="#f7d8a4" d="M296 111l20-15 20 15z"/><circle cx="316" cy="116" r="5" fill="#426353"/><path fill="#315247" d="M308 156v-18a8 8 0 0 1 16 0v18m32-13v-13h6v13m14 0v-13h6v13m14 0v-13h6v13"/>
+<use href="#home" x="385" y="173"/><use href="#home" x="227" y="177"/><use href="#tree" x="270" y="163"/><use href="#tree" x="254" y="174"/>
+<path fill="#39745b" d="M0 165Q205 128 430 177L550 130V210H0"/><path fill="#95ad75" d="M130 210Q270 162 550 147V210"/><path fill="#edce8f" d="M335 210Q420 190 349 180Q318 174 381 161Q342 174 370 177Q480 191 398 210"/>
+<path fill="#1e5c46" d="M0 163Q220 152 344 210H0M405 210Q495 158 550 165V210"/><use href="#tree" transform="translate(508 185) scale(1.65)"/><use href="#tree" transform="translate(534 177) scale(1.3)"/><path fill="#0b382e" d="M0 210Q152 153 276 210M445 210q41-41 105-31v31"/><path fill="url(#fade)" d="M0 0h550v210H0z"/></svg>
+<div class="intro"><h1 id="heading"></h1><p id="subtitle"></p><button class="cta" id="new" onclick="createItem()"></button></div>
+</section>
+
+<section class="insights" id="insights" hidden></section>
+
+<section id="popEdit" hidden>
+<div class="row pophead"><div><h2>Avviso in homepage</h2><small>Compare ai visitatori come finestra sopra il sito.</small></div><span class="status draft end" id="popState"></span></div>
+<form id="popForm" class="popgrid">
+<div class="panel card">
+<label class="fld"><span class="lt">Titolo</span><input name="title" required maxlength="100" placeholder="Es. Cambio di programma"></label>
+<label class="fld"><span class="lt">Messaggio</span><textarea name="message" rows="6" required maxlength="1200" placeholder="Scrivi l’avviso per i visitatori…"></textarea></label>
+<div class="row2"><label class="fld"><span class="lt">Link facoltativo</span><input type="url" name="link" placeholder="https://…"></label><label class="fld"><span class="lt">Testo del pulsante</span><input name="label" maxlength="40" placeholder="Scopri di più"></label></div>
+</div>
+<div class="stack">
+<div class="panel card">
+<div class="lab">Programmazione</div>
+<label class="tog"><input name="active" type="checkbox"><span><b>Mostra il pop-up</b><small>Deseleziona e salva per nascondere l’avviso senza perdere il testo.</small></span></label>
+<div class="row2"><label class="fld"><span class="lt">Dal giorno</span><input name="start" type="date"></label><label class="fld"><span class="lt">Fino al giorno</span><input name="end" type="date"></label></div>
+<small class="hint" style="margin:-6px 0 14px">Entrambe le date sono facoltative e incluse, secondo l’ora italiana.</small>
+<label class="tog" style="margin-bottom:0"><input type="checkbox" name="once"><span><b>Una volta per sessione</b><small>Se disattivato, l’avviso compare a ogni caricamento della homepage. Ogni nuova versione riparte da zero.</small></span></label>
+</div>
+<div class="panel card">
+<div class="lab">Anteprima dal vivo</div>
+<div class="live" aria-hidden="true"><div class="lband"><span>PRO LOCO SAN BASSANO</span><span style="font-size:18px;font-weight:400">×</span></div><div class="lmain"><h3 id="lt"></h3><p id="lm"></p><span class="lbtn" id="lb"></span></div></div>
+<small id="popWhen"></small>
+</div>
+</div>
+<div class="full row"><button type="button" class="ghost" onclick="previewPop()" id="icoEye"></button><button type="submit" class="primary end" id="savePop">Salva pop-up</button></div>
+</form>
+<p id="popMsg" role="alert"></p>
+</section>
+
+<div class="stats" id="stats"></div>
+
+<section class="panel" id="listPanel">
+<div class="toolbar">
+<h2 id="listTitle">Contenuti recenti</h2>
+<div class="tabs end" id="tabs" role="tablist" aria-label="Filtra per stato"></div>
+<label class="search"><span id="lens"></span><input id="searchBox" type="search" aria-label="Cerca contenuti" placeholder="Cerca contenuti…" oninput="refresh()"></label>
+<select id="sortSel" aria-label="Ordina per" onchange="setSort(this.value)"><option value="recent">Più recenti</option><option value="date">Data evento</option><option value="title">Titolo A–Z</option></select>
+</div>
+<div class="line head"><span>Contenuto</span><span>Data</span><span>Stato</span><span style="text-align:right">Azioni</span></div>
+<div id="items"></div>
+<div class="foot row" id="foot"></div>
+</section>
+</div>
+</main>
+</div>
+<dialog id="modal"></dialog>
+<div role="status" id="toast" hidden></div>
+
+<script>(function(){
+function today(){
+ return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())
+}
+function status(p){
+ const d=today()
+ return !p.active?'Disattivato':p.start&&p.start>d?'Programmato':p.end&&p.end<d?'Scaduto':'Attivo'
+}
+function urlOK(s){try{return /^https:\/\//i.test(s)&&new URL(s).protocol==='https:'}catch{return false}}
+function openNotice(p,preview=false){
+ if(!p||!p.title||!p.message||document.getElementById('plNotice'))return
+ const key='pl-avviso-'+p.version
+ if(!preview){
+  if(status(p)!=='Attivo')return
+  try{if(p.once&&sessionStorage.getItem(key))return}catch{}
+ }
+ const dlg=document.createElement('dialog')
+ dlg.id='plNotice';dlg.setAttribute('aria-labelledby','plTitle')
+ const css=document.createElement('style')
+ css.textContent=`
+ #plNotice{box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;width:min(440px,92vw);max-height:90dvh;overflow:auto;background:#fff;color:#183b32;border:none;border-radius:20px;box-shadow:0 20px 70px #001c2044;text-align:left;font:15px/1.55 Arial,sans-serif;overflow-wrap:anywhere}
+ #plNotice::backdrop{background:#092d27a6;backdrop-filter:blur(4px)}
+ #plNotice .plBand{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;color:#fbebc0;background:#104c40;font:bold 11px Arial;letter-spacing:1.6px}
+ #plNotice button{cursor:pointer;background:transparent;color:inherit;border:0;padding:4px 8px;font-size:23px}
+ #plNotice .plMain{padding:26px}
+ #plNotice h2{color:#183b32;font:normal 29px/1.15 Georgia;margin:0 0 15px}
+ #plNotice p{white-space:pre-line;font:15px/1.55 Arial;color:#475c56;margin:0 0 22px}
+ #plNotice .plBtn{display:inline-block;background:#12604d;color:white;font:bold 14px Arial;padding:14px 19px;border-radius:10px;text-decoration:none}
+ `
+ dlg.innerHTML='<div class="plBand"><span>PRO LOCO SAN BASSANO</span><button aria-label="Chiudi avviso" type="button">×</button></div><div class="plMain"><h2 id="plTitle"></h2><p></p></div>'
+ dlg.prepend(css)
+ dlg.querySelector('h2').textContent=p.title
+ dlg.querySelector('p').textContent=p.message
+ const close=()=>dlg.close()
+ dlg.querySelector('button').onclick=close
+ const link=urlOK(p.link)
+ const action=document.createElement(link?'a':'button')
+ action.className='plBtn';action.textContent=link?p.label||'Scopri di più':'Ho capito'
+ if(link){action.href=p.link;action.target='_blank';action.rel='noopener noreferrer'}else action.onclick=close
+ dlg.querySelector('.plMain').append(action)
+ dlg.onclose=()=>dlg.remove()
+ document.body.append(dlg);dlg.showModal()
+ if(!preview&&p.once)try{sessionStorage.setItem(key,'1')}catch{}
+}
+window.PLNotice={open:openNotice,status,urlOK}
+})()
+</script>
+<script>
+const demo=false
+const $=id=>document.getElementById(id),modal=$('modal')
+const names=['Panoramica','Comunicazioni','Attività','Bozze','Pop-up'],types=['','Comunicazione','Attività'],icons=['grid','meg','cal','file','bell'],cols=['','comunicazioni','attivita']
+const paths={bell:'M4 17h16l-2-4V9a6 6 0 0 0-12 0v4zM10 20q2 3 4 0M12 2v1',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',meg:'M3 9h5l12-5v16L8 15H3zM8 9v6m-3 0 2 6h4l-2-6',cal:'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M8 15h1m5 0h1',file:'M13 3H4v18h15v-7M9 15l1-4 9-9 3 3-9 9z',plus:'M12 4v16M4 12h16',right:'M9 6l6 6-6 6',left:'M15 6l-6 6 6 6',edit:'M4 20l1-5L17 3q1-1 2 0l2 2q1 1 0 2L9 19zM15 5l4 4',more:'M5 12h.6m6 0h.6m6 0h.6',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0zm-2 5 6 6',close:'M5 5l14 14M5 19 19 5',menu:'M3 6h18M3 12h18M3 18h18',exit:'M10 4H4v16h6M9 12h12m-5-5 5 5-5 5',eye:'M2 12Q12-4 22 12Q12 28 2 12M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',trash:'M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3M10 10v7m4-7v7',check:'M4 12l5 5L20 6',reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',copy:'M9 9h11v11H9zM5 15H4V4h11v1'}
+function icon(k){return '<svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(k==='more'?3.4:1.75)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'}
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const PS=8,popKey='proloco-popup-v1'
+let data=[],section=0,page=0,timer,busy=false,fstate='',sortBy='recent',popDirty=false,popCache,popToken=0,auth,db,fs,authApi
+const tile=k=>'<span class="tile '+(['','','a','d'][k])+'">'+icon(icons[k])+'</span>'
+function todayStr(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
+const fmt=(d,o)=>new Date(d+'T12:00').toLocaleDateString('it-IT',o||{day:'numeric',month:'short',year:'numeric'})
+function rangeTxt(r){const a=r.dataInizio,b=r.dataFine;if(!a)return'';return b&&b!==a?fmt(a,{day:'numeric',month:'short'})+' – '+fmt(b):fmt(a)}
+function dateTxt(r){return(r.kind===2?rangeTxt(r):r.data?fmt(r.data):'')||'Da definire'}
+function evState(r){if(r.kind!==2||!r.dataInizio)return'';const t=todayStr(),e=r.dataFine||r.dataInizio;return t<r.dataInizio?'In programma':t>e?'Conclusa':'In corso'}
+function menu(open){$('side').classList.toggle('open',open);$('veil').hidden=!open}
+function notify(s){clearTimeout(timer);$('toast').hidden=false;$('toast').innerHTML=icon('check')+'<span>'+esc(s)+'</span>';timer=setTimeout(()=>$('toast').hidden=true,3200)}
+function matches(r,k){return !k||(k===3?!r.pubblicato:r.kind===k)}
+
+function renderNav(){
+ const c=[0,data.filter(r=>r.kind===1).length,data.filter(r=>r.kind===2).length,data.filter(r=>!r.pubblicato).length]
+ $('nav').innerHTML=names.map((n,i)=>'<button class="'+(section===i?'active':'')+'" '+(section===i?'aria-current="page" ':'')+'onclick="go('+i+')">'+icon(icons[i])+n+(i>0&&i<4?'<span class="n">'+c[i]+'</span>':'')+'</button>').join('')
+}
+function renderTop(){
+ const d=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/Rome'})
+ $('top').innerHTML='<button class="mobile" aria-label="Menu" onclick="menu(true)">'+icon('menu')+'</button><span>Area direttivo</span>'+icon('right')+'<b>'+names[section]+'</b><span class="today end">'+esc(d)+'</span><span class="tag">'+(demo?'Demo locale':'Area riservata')+'</span>'
+ $('bottom').innerHTML=(demo?'<button onclick="resetDemo()">'+icon('reset')+'Ripristina demo</button>':'<button onclick="location.href=\'index.html\'">'+icon('exit')+'Torna al sito</button>')+'<div class="profile"><div class="avatar">PL</div><div><b>Direttivo</b><small>Pro Loco San Bassano</small></div>'+(demo?'':'<button aria-label="Esci" onclick="logout()">'+icon('exit')+'</button>')+'</div>'
+}
+function go(k){
+ if(section===4&&popDirty&&!confirm('Hai modifiche non salvate nel pop-up. Uscire senza salvare?'))return
+ popDirty=false;section=k;fstate='';sortBy='recent';page=0;menu(false)
+ $('searchBox').value='';$('sortSel').value='recent'
+ renderNav();renderTop()
+ $('popEdit').hidden=k!==4;$('listPanel').hidden=k===4;$('new').hidden=k===4
+ $('hero').classList.toggle('compact',k!==0);$('insights').hidden=k!==0
+ if(k===4){$('stats').hidden=true;$('heading').textContent='Pop-up';$('subtitle').textContent=demo?'Prova il tuo avviso con dati locali.':'Gestisci l’avviso che appare sul sito.';loadPop();window.scrollTo(0,0);return}
+ const drafts=data.filter(r=>!r.pubblicato).length
+ $('heading').textContent=k?names[k]:'Bentornato!'
+ $('subtitle').textContent=k===0&&drafts?'Hai '+drafts+(drafts===1?' bozza':' bozze')+' da pubblicare.':['Gestisci il sito della Pro Loco San Bassano.','Aggiorna i soci con avvisi e notizie.','Organizza gli appuntamenti della Pro Loco.','Riprendi i contenuti ancora da pubblicare.'][k]
+ $('new').innerHTML=icon('plus')+(['Nuovo contenuto','Nuova comunicazione','Nuova attività','Nuova bozza'][k])
+ $('listTitle').textContent=k?names[k]:'Contenuti recenti';$('lens').innerHTML=icon('search');$('stats').hidden=!!k
+ refresh();window.scrollTo(0,0)
+}
+function setF(v){fstate=v;refresh()}
+function setSort(v){sortBy=v;refresh()}
+function clearFilters(){$('searchBox').value='';fstate='';refresh()}
+function renderInsights(){
+ const t=todayStr()
+ const up=data.filter(r=>r.kind===2&&r.pubblicato&&(r.dataFine||r.dataInizio)>=t).sort((a,b)=>(a.dataInizio||'').localeCompare(b.dataInizio||'')).slice(0,4)
+ $('insights').innerHTML='<div class="panel card"><div class="row"><h2>Prossimi appuntamenti</h2><button class="ghost sm end" onclick="go(2)">Vedi tutte</button></div>'
+ +(up.length?up.map(r=>{const i=data.indexOf(r),d=r.dataInizio>t?r.dataInizio:t;return '<button class="ev" onclick="preview('+i+')"><span class="dbadge"><b>'+new Date(d+'T12:00').getDate()+'</b><span>'+fmt(d,{month:'short'})+'</span></span><span><b>'+esc(r.titolo)+'</b><small>'+esc(r.dataLabel||rangeTxt(r))+(evState(r)==='In corso'?' · In corso':'')+'</small></span></button>'}).join(''):'<p class="nothing">Nessun appuntamento in programma. Aggiungine uno dalla sezione Attività.</p>')+'</div>'
+ +'<div class="panel card"><div class="row"><h2>Pop-up in homepage</h2><button class="ghost sm end" onclick="go(4)">Gestisci</button></div><div class="popbody" id="popBody"><small>Caricamento…</small></div></div>'
+ popSummary()
+}
+async function readPopDoc(force){
+ if(!force&&popCache!==undefined)return popCache
+ let p=null
+ if(demo){try{p=JSON.parse(localStorage.getItem(popKey))}catch{p=null}}
+ else{const snap=await fs.getDoc(fs.doc(db,'avvisi','homepage'));p=snap.exists()?snap.data():null}
+ return popCache=p
+}
+async function popSummary(){
+ const el=$('popBody')
+ try{
+  const p=await readPopDoc()
+  if(!el||!el.isConnected)return
+  if(!p||!p.title){el.innerHTML='<p class="nothing" style="padding:6px 0 0">Nessun avviso impostato.</p>';return}
+  const s=PLNotice.status(p)
+  el.innerHTML='<span class="status '+(s==='Attivo'?'':'draft')+'" style="justify-self:start">'+s+'</span><strong>'+esc(p.title)+'</strong><small>'+esc(whenText(p))+'</small>'
+ }catch{if(el&&el.isConnected)el.innerHTML='<small>Non disponibile.</small>'}
+}
+function refresh(p=0){
+ renderNav()
+ const all=data.filter(r=>matches(r,section))
+ if(section===0){
+  $('stats').innerHTML=[1,2,3].map(k=>{const sc=data.filter(r=>matches(r,k)),pub=sc.filter(r=>r.pubblicato).length
+   return '<button onclick="go('+k+')">'+tile(k)+'<span><span class="lab">'+names[k]+'</span><b>'+sc.length+'</b><span class="sub">'+(k===3?'Da pubblicare':pub+' pubblicate · '+(sc.length-pub)+' in bozza')+'</span></span></button>'}).join('')
+  renderInsights()
+ }
+ const q=$('searchBox').value.toLowerCase().trim()
+ let base=data.map((r,i)=>i).filter(i=>{const r=data[i];return matches(r,section)&&[r.titolo,r.descrizione,r.testo].join(' ').toLowerCase().includes(q)})
+ const np=base.filter(i=>data[i].pubblicato).length
+ let rows=base.filter(i=>!fstate||+fstate===+!!data[i].pubblicato)
+ if(sortBy==='date')rows.sort((a,b)=>String(data[b].data||data[b].dataInizio||'').localeCompare(String(data[a].data||data[a].dataInizio||'')))
+ else if(sortBy==='title')rows.sort((a,b)=>String(data[a].titolo).localeCompare(String(data[b].titolo),'it'))
+ page=Math.max(0,Math.min(p,Math.ceil(rows.length/PS)-1))
+ $('tabs').hidden=section===3
+ $('tabs').innerHTML=[['','Tutti',base.length],['1','Pubblicati',np],['0','Bozze',base.length-np]].map(t=>'<button role="tab" aria-selected="'+(fstate===t[0])+'" onclick="setF(\''+t[0]+'\')">'+t[1]+' <span class="cnt2">'+t[2]+'</span></button>').join('')
+ $('items').innerHTML=rows.slice(page*PS,page*PS+PS).map(i=>{const r=data[i],st=evState(r),pub=!!r.pubblicato
+  return '<div class="line"><button class="title" onclick="preview('+i+')">'+tile(r.kind)+'<span>'+esc(r.titolo)+'<small>'+types[r.kind]+(st?' · '+st:'')+'</small></span></button><span class="date">'+dateTxt(r)+'</span>'
+  +'<span class="state '+(pub?'':'draft')+'"><button class="sw" role="switch" aria-checked="'+pub+'" aria-label="Pubblicato: '+esc(r.titolo)+'" onclick="quick('+i+')"><i></i></button>'+(pub?'Pubblicata':'Bozza')+'</span>'
+  +'<div class="actions"><button aria-label="Modifica '+esc(r.titolo)+'" onclick="edit('+i+')">'+icon('edit')+'</button><button aria-label="Duplica '+esc(r.titolo)+'" onclick="dup('+i+')">'+icon('copy')+'</button><button aria-label="Altre azioni per '+esc(r.titolo)+'" onclick="options('+i+')">'+icon('more')+'</button></div></div>'}).join('')
+  ||'<div class="empty">'+icon('file')+'<p>Nessun contenuto trovato.</p>'+(q||fstate?'<button class="ghost sm" onclick="clearFilters()">Azzera filtri</button>':'')+'</div>'
+ $('foot').innerHTML=(rows.length?page*PS+1+'–'+Math.min(page*PS+PS,rows.length)+' di ':'')+rows.length+' contenuti <button class="end" aria-label="Precedente" '+(!page?'disabled':'')+' onclick="refresh(page-1)">'+icon('left')+'</button><button aria-label="Successiva" '+(page*PS+PS>=rows.length?'disabled':'')+' onclick="refresh(page+1)">'+icon('right')+'</button>'
+}
+async function quick(i){
+ const r=data[i];if(!r||busy)return;busy=true
+ try{await persist(r,r.kind,{pubblicato:!r.pubblicato});refresh(page);notify(r.pubblicato?'Pubblicato sul sito':'Spostato nelle bozze')}
+ catch{notify('Operazione non riuscita. Riprova.')}
+ finally{busy=false}
+}
+
+/* modal */
+function show(title,html,locked=false){
+ modal.dataset.dirty=''
+ modal.innerHTML='<div class="mh"><h2 id="mt">'+esc(title)+'</h2>'+(locked?'':'<button aria-label="Chiudi" class="ghost ic" onclick="closeModal()">'+icon('close')+'</button>')+'</div>'+html+'<p id="err" role="alert"></p>'
+ modal.setAttribute('aria-labelledby','mt')
+ modal.oncancel=e=>{e.preventDefault();if(!locked&&!busy)closeModal()}
+ if(!modal.open)modal.showModal();modal.scrollTop=0
+}
+function closeModal(){if(modal.dataset.dirty==='1'&&!confirm('Hai modifiche non salvate. Chiudere senza salvare?'))return;modal.close()}
+function counters(form){
+ form.querySelectorAll('[maxlength]').forEach(el=>{
+  const lt=el.closest('label')?.querySelector('.lt');if(!lt)return
+  let s=lt.querySelector('.cnt');if(!s){s=document.createElement('span');s.className='cnt';lt.append(s);el.addEventListener('input',()=>el._cnt())}
+  el._cnt=()=>{s.textContent=el.value.length+'/'+el.maxLength};el._cnt()
+ })
+}
+function createItem(){if(section===1||section===2)return edit(-1,section);show(section?'Nuova bozza':'Nuovo contenuto',[1,2].map(k=>'<button class="option" onclick="edit(-1,'+k+')">'+tile(k)+types[k]+'<span class="end">'+icon('right')+'</span></button>').join(''))}
+function preview(i){
+ const r=data[i];if(!r)return
+ const when=r.dataLabel||dateTxt(r),pub=!!r.pubblicato
+ show(r.titolo,'<div class="chips"><span class="chip">'+types[r.kind]+'</span><span class="status '+(pub?'':'draft')+'">'+(pub?'Pubblicata':'Bozza')+'</span><span class="muted">'+esc(when)+'</span></div><img hidden id="poster" alt="Locandina"><p>'+esc(r.testo||r.descrizione||'Nessun testo.')+'</p><div class="actions-row"><button class="ghost" onclick="closeModal()">Chiudi</button><button class="primary" onclick="edit('+i+')">'+icon('edit')+'Modifica</button></div>')
+ posterView(r.immagine)
+}
+function posterView(url){const img=$('poster');if(!img)return;img.hidden=true;img.removeAttribute('src');if(validUrl(url)){img.onload=()=>img.hidden=false;img.onerror=()=>img.hidden=true;img.referrerPolicy='no-referrer';img.src=url}}
+function validUrl(url){return !!url&&/^(https?:\/\/|img\/)/i.test(url)}
+function options(i){
+ const r=data[i];if(!r)return
+ show(r.titolo,'<button class="option" onclick="preview('+i+')">'+icon('eye')+'Anteprima</button><button class="option" onclick="edit('+i+')">'+icon('edit')+'Modifica</button><button class="option" onclick="dup('+i+')">'+icon('copy')+'Duplica</button><button class="option" onclick="confirmAction('+i+',false)">'+icon('check')+(r.pubblicato?'Sposta nelle bozze':'Pubblica')+'</button><button class="option red" onclick="confirmAction('+i+',true)">'+icon('trash')+'Elimina</button>')
+}
+function confirmAction(i,del){
+ const r=data[i],verb=del?'Elimina':r.pubblicato?'Sposta nelle bozze':'Pubblica'
+ show(verb+'?','<p><b>'+esc(r.titolo)+'</b></p><p>'+(demo?'La modifica vale solo in questa demo.':del?'La cancellazione è definitiva.':r.pubblicato?'Il contenuto sarà nascosto dal sito.':'Il contenuto sarà pubblicato sul sito.')+'</p><div class="actions-row"><button class="ghost" onclick="closeModal()">Annulla</button><button class="'+(del?'danger':'primary')+'" id="ok">'+verb+'</button></div>')
+ $('ok').onclick=()=>save(i,r.kind,del?null:{pubblicato:!r.pubblicato})
+}
+function dup(i){const r=data[i];if(!r)return;edit(-1,r.kind,{...r,titolo:r.titolo+' (copia)',pubblicato:false,pagina:'',data:r.kind===1?todayStr():r.data})}
+function edit(i,k,seed){
+ const r=seed||data[i]||{kind:k,data:todayStr()},a=r.kind===2
+ function field(key,label,type='text',extra='',hint=''){return '<label class="fld"><span class="lt">'+label+'</span>'+(type==='area'?'<textarea name="'+key+'" '+extra+'>'+esc(r[key])+'</textarea>':'<input type="'+type+'" name="'+key+'" value="'+esc(r[key])+'" '+extra+'>')+(hint?'<span class="hint">'+hint+'</span>':'')+'</label>'}
+ show((seed?'Duplica ':i<0?'Nuova ':'Modifica ')+types[r.kind].toLowerCase(),'<form id="form">'+field('titolo','Titolo','text','required maxlength="150"')
+ +(a?field('descrizione','Descrizione','area')+'<div class="row2">'+field('dataInizio','Data inizio','date')+field('dataFine','Data fine','date')+'</div>'+field('dataLabel','Data da mostrare (facoltativa)','text','placeholder="Es. Sabato alle 18:00"','Sostituisce le date sul sito, ad esempio per aggiungere l’orario.')+field('immagine','Locandina','text','placeholder="https://… oppure img/…" onchange="posterView(this.value.trim())"')+'<img id="poster" hidden alt="Locandina">':field('data','Data','date','required')+field('testo','Testo','area','required'))
+ +'<label class="tog" style="margin-top:6px"><input type="checkbox" name="pubblicato" '+(r.pubblicato?'checked':'')+'><span><b>Pubblica '+(demo?'nella demo':'sul sito')+'</b><small>Se disattivato resta nelle bozze.</small></span></label><div class="actions-row"><button type="button" class="ghost" onclick="closeModal()">Annulla</button><button class="primary">Salva</button></div></form>')
+ if(a)posterView(r.immagine)
+ const f=$('form');counters(f);f.addEventListener('input',()=>modal.dataset.dirty='1')
+ f.onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));for(const key in v)v[key]=v[key].trim();v.pubblicato=!!v.pubblicato
+  if(!v.titolo||(!a&&!v.testo))return $('err').textContent='Completa i campi obbligatori.'
+  if(a){if(v.dataFine&&(!v.dataInizio||v.dataFine<v.dataInizio))return $('err').textContent='Controlla le date di inizio e fine.'
+   if(v.immagine&&!validUrl(v.immagine))return $('err').textContent='Usa un link web o un percorso img/.'
+   v.dataFine||=v.dataInizio;v.pagina=r.pagina||''}
+  save(i,r.kind,v)}
+}
+async function save(i,k,v){
+ if(busy)return;busy=true;modal.querySelectorAll('button').forEach(b=>b.disabled=true)
+ try{await persist(data[i],k,v);modal.dataset.dirty='';modal.close()
+  if(section===3&&v?.pubblicato)go(k);else{if(v&&fstate&&+fstate!==+v.pubblicato)fstate='';refresh(page)}
+  notify(v?'Contenuto salvato':'Contenuto eliminato')}
+ catch(e){$('err').textContent='Salvataggio non riuscito. Controlla la connessione e i permessi.'}
+ finally{busy=false;modal.querySelectorAll('button').forEach(b=>b.disabled=false)}
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
+window.addEventListener('beforeunload',e=>{if(popDirty){e.preventDefault();e.returnValue=''}})
+
+/* pop-up */
+$('icoEye').innerHTML=icon('eye')+'Anteprima a schermo intero'
+function popState(p){const s=PLNotice.status(p);$('popState').textContent=s;$('popState').className='status end'+(s==='Attivo'?'':' draft')}
+function whenText(p){
+ if(!p.active)return 'Nascosto: i visitatori non lo vedono.'
+ const a=p.start?'dal '+fmt(p.start,{day:'numeric',month:'long'}):'da subito',b=p.end?'fino al '+fmt(p.end,{day:'numeric',month:'long',year:'numeric'}):'senza scadenza'
+ return 'Visibile '+a+', '+b+(p.once?'; una volta per sessione.':'; a ogni caricamento.')
+}
+function updateLive(){
+ const f=$('popForm').elements,t=f.title.value.trim(),m=f.message.value.trim(),link=f.link.value.trim(),lab=f.label.value.trim()
+ $('lt').textContent=t||'Titolo dell’avviso';$('lt').classList.toggle('ph',!t)
+ $('lm').textContent=m||'Il messaggio per i visitatori apparirà qui.';$('lm').classList.toggle('ph',!m)
+ $('lb').textContent=PLNotice.urlOK(link)?(lab||'Scopri di più'):'Ho capito'
+ $('popWhen').textContent=whenText({active:f.active.checked,start:f.start.value,end:f.end.value,once:f.once.checked})
+}
+async function loadPop(){
+ const token=++popToken
+ $('popForm').hidden=true;$('popMsg').textContent='';$('popState').textContent='Caricamento…';$('popState').className='status draft end'
+ try{
+  let p=await readPopDoc(true)
+  if(!p)p=demo?{active:false,once:true,title:'Mercatini di Natale',message:'Domenica 20 dicembre ti aspettiamo in piazza a San Bassano dalle 10. Vieni a scoprire le bancarelle e i prodotti del territorio!'}:{active:false,once:true}
+  if(token!==popToken)return
+  for(const el of $('popForm').elements){if(!el.name)continue;if(el.type==='checkbox')el.checked=!!p[el.name];else el.value=p[el.name]||''}
+  $('popForm').hidden=false;counters($('popForm'));updateLive();popState(p);popDirty=false
+ }catch{if(token===popToken){$('popState').textContent='Non disponibile';$('popMsg').textContent=demo?'Abilita la memoria locale del browser.':'Verifica i permessi Firestore per avvisi/homepage e riapri la sezione.'}}
+}
+function readPop(){
+ $('popMsg').textContent=''
+ const f=$('popForm')
+ if(!f.reportValidity())return
+ const p=Object.fromEntries(new FormData(f))
+ for(const k of Object.keys(p))p[k]=p[k].trim()
+ p.active=!!p.active;p.once=!!p.once
+ const error=!p.title||!p.message?'Inserisci titolo e messaggio.':p.start&&p.end&&p.end<p.start?'La data finale precede quella iniziale.':p.link&&!PLNotice.urlOK(p.link)?'Usa un link completo che inizi con https://':p.label&&!p.link?'Inserisci il link del pulsante oppure cancella il testo del pulsante.':''
+ if(error){$('popMsg').textContent=error;return}
+ return p
+}
+function previewPop(){const p=readPop();if(p)PLNotice.open(p,true)}
+$('popForm').addEventListener('input',()=>{popDirty=true;$('popState').textContent='Modifiche non salvate';$('popState').className='status draft end';updateLive()})
+$('popForm').onsubmit=async e=>{
+ e.preventDefault();const p=readPop();if(!p)return
+ p.version=String(Date.now())
+ $('savePop').disabled=true
+ try{
+  if(demo)localStorage.setItem(popKey,JSON.stringify(p))
+  else await fs.setDoc(fs.doc(db,'avvisi','homepage'),p)
+  popCache=p;popDirty=false;popState(p);notify(demo?'Pop-up salvato nella demo':'Pop-up salvato')
+ }catch{$('popMsg').textContent='Salvataggio non riuscito. Controlla i permessi e riprova.'}finally{$('savePop').disabled=false}
+}
+function resetDemo(){try{localStorage.removeItem(popKey)}catch{};popCache=undefined;notify('Demo ripristinata');go(section)}
+
+/* auth & boot */
+async function logout(){try{await authApi.signOut(auth)}catch{notify('Uscita non riuscita. Riprova.')}}
+function login(){
+ show('Area direttivo','<p class="muted">Pro Loco San Bassano APS</p><form id="loginForm"><label class="fld"><span class="lt">Email</span><input type="email" name="email" autocomplete="username" required></label><label class="fld"><span class="lt">Password</span><input type="password" name="password" autocomplete="current-password" required></label><div class="actions-row"><a class="ghost link" href="index.html">Torna al sito</a><button class="primary">Accedi</button></div></form>',true)
+ $('loginForm').onsubmit=async e=>{e.preventDefault();const form=e.target,btn=form.querySelector('button.primary');btn.disabled=true;try{await authApi.signInWithEmailAndPassword(auth,form.elements.email.value.trim(),form.elements.password.value)}catch{$('err').textContent='Accesso non riuscito. Verifica le credenziali e la connessione.'}finally{btn.disabled=false}}
+}
+async function boot(){
+ show('Pro Loco San Bassano','<div class="spin" role="status" aria-label="Connessione in corso"></div><p class="muted">Connessione in corso…</p>',true)
+ try{
+  const sdk='https://www.gstatic.com/firebasejs/10.12.2/'
+  const [core,aa,store,config]=await Promise.all([import(sdk+'firebase-app.js'),import(sdk+'firebase-auth.js'),import(sdk+'firebase-firestore.js'),import('./firebase-config.js')])
+  const fb=core.initializeApp(config.firebaseConfig)
+  authApi=aa;fs=store;auth=aa.getAuth(fb);db=fs.getFirestore(fb)
+  aa.onAuthStateChanged(auth,async user=>{
+   $('app').hidden=true;data=[];popCache=undefined;popDirty=false;menu(false)
+   if(!user)return login()
+   show('Area direttivo','<div class="spin" role="status" aria-label="Caricamento"></div><p class="muted">Caricamento dei contenuti…</p>',true)
+   try{
+    const lists=await Promise.all([1,2].map(async kind=>(await fs.getDocs(fs.collection(db,cols[kind]))).docs.map(s=>({...s.data(),id:s.id,kind}))))
+    if(auth.currentUser!==user)return
+    const time=r=>r.aggiornato?.toMillis?.()||r.creato?.toMillis?.()||Date.parse(r.data||r.dataInizio)||0
+    data=lists.flat().sort((a,b)=>time(b)-time(a));modal.close();$('app').hidden=false;section=0;go(0)
+   }catch{if(auth.currentUser===user)show('Caricamento non riuscito','<p>Controlla la connessione e i permessi di accesso.</p><div class="actions-row"><button class="ghost" onclick="logout()">Esci</button><button class="primary" onclick="location.reload()">Riprova</button></div>',true)}
+  })
+ }catch{show('Servizio non disponibile','<p>Verifica la connessione e la presenza di firebase-config.js nella cartella del sito.</p><div class="actions-row"><button class="primary" onclick="location.reload()">Riprova</button></div>',true)}
+}
+async function persist(old,kind,v){
+ const user=auth.currentUser;if(!user)throw Error()
+ const ref=old?fs.doc(db,cols[kind],old.id):fs.doc(fs.collection(db,cols[kind]))
+ if(!v)await fs.deleteDoc(ref)
+ else if(old)await fs.updateDoc(ref,{...v,aggiornato:fs.serverTimestamp()})
+ else await fs.setDoc(ref,{...v,creato:fs.serverTimestamp(),aggiornato:fs.serverTimestamp()})
+ if(auth.currentUser!==user)throw Error()
+ data=data.filter(x=>x!==old);if(v)data.unshift({...old,...v,kind,id:ref.id})
+}
+boot()
+</script>
+</body>
+</html>
