@@ -1409,6 +1409,52 @@
         animation: none !important;
       }
     }
+    .home-article {
+      max-width: 1340px;
+      margin: 0 auto 48px;
+      padding: 0 clamp(16px, 3vw, 24px);
+    }
+    .home-article__card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(130px, 19vw, 205px);
+      align-items: center;
+      gap: clamp(20px, 5vw, 64px);
+      padding: clamp(20px, 4vw, 48px);
+      border: 1px solid var(--autumn-border);
+      border-radius: 26px;
+    }
+    .home-article__label {
+      color: var(--autumn-rust);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .home-article h2 {
+      margin: 8px 0 12px;
+      color: var(--autumn-forest);
+      font: 700 clamp(1.7rem, 3.2vw, 2.8rem)/1.15 'Fraunces', Georgia, serif;
+    }
+    .home-article__source, .home-article__summary {
+      color: var(--autumn-muted);
+      line-height: 1.65;
+    }
+    .home-article__summary { margin: 10px 0 18px; }
+    .home-article__preview {
+      display: block;
+      width: 100%;
+      max-width: 205px;
+      height: auto;
+      border: 1px solid var(--autumn-border);
+      border-radius: 8px;
+      box-shadow: 0 10px 24px rgba(72, 41, 16, .12);
+    }
+    .home-article .text-link { min-height: 44px; }
+    @media (max-width: 560px) {
+      .home-article__card { grid-template-columns: minmax(0, 1fr); }
+      .home-article__preview { max-width: 152px; }
+    }
+
     /* Sezioni della home recuperate dal sito precedente e adattate al tema autunnale */
     .home-about { margin: 0 auto; border-width: 1px 0; }
     .home-about__inner { max-width: 1240px; margin: auto; padding: 76px 28px; display: grid; grid-template-columns: minmax(250px, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
@@ -1718,6 +1764,21 @@
             <div class="autumn-surface p-6 rounded-2xl text-center text-autumn-muted">Caricamento eventi in programma…</div>
           </div>
 
+        </div>
+      </section>
+
+      <section class="home-article" aria-labelledby="home-article-title">
+        <div class="home-article__card autumn-surface">
+          <div>
+            <p class="home-article__label">Un anno con la Pro Loco</p>
+            <h2 id="home-article-title">Trent’anni insieme, tra memoria e nuove prospettive</h2>
+            <p class="home-article__source">Pro Loco San Bassano APS · <cite>Paese Nostro</cite>, Natale 2026</p>
+            <p class="home-article__summary">Da SeRestate al Memorial Gilberto Marzaroli, l’articolo ripercorre le iniziative del 2026 e racconta come la Pro Loco ha celebrato i suoi trent’anni.</p>
+            <a class="text-link" href="documenti/paese-nostro-natale-2026-articolo-PL.pdf" target="_blank" rel="noopener">
+              <i class="fa-regular fa-file-pdf" aria-hidden="true"></i> Leggi l’articolo (PDF)<span class="sr-only">, si apre in una nuova scheda</span>
+            </a>
+          </div>
+          <img class="home-article__preview" src="documenti/paese-nostro-natale-2026-anteprima.jpg" alt="" width="410" height="580" loading="lazy" decoding="async">
         </div>
       </section>
 
