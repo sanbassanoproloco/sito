@@ -315,149 +315,108 @@
       display: none;
     }
 
-    /* Hero Home Autunnale */
+    /* Home: panorama e identità della Pro Loco */
     .autumn-hero {
-      position: relative;
-      min-height: 460px;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      color: #fff;
-      background: #1a281f url('img/image(10).png') center / cover no-repeat;
-      border-bottom: 4px solid #d79942;
-    }
-    .autumn-hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: 
-        linear-gradient(92deg, rgba(16, 28, 21, 0.92) 0%, rgba(28, 24, 16, 0.72) 45%, rgba(36, 22, 12, 0.18) 85%),
-        radial-gradient(circle at 80% 20%, rgba(233, 173, 85, 0.22), transparent 50%);
-    }
-    .autumn-hero__inner {
-      position: relative;
-      z-index: 2;
-      width: min(1320px, 100%);
-      margin: 0 auto;
-      padding: 24px 32px;
-      align-self: stretch;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: start;
-      gap: 32px;
+      grid-template-columns: 1fr 1fr;
+      background: var(--autumn-card);
+      border-bottom: 1px solid var(--autumn-border);
     }
-    .autumn-hero__copy { align-self: center; padding-block: 40px 34px; }
-    .autumn-hero__side {
-      grid-column: 2;
-      grid-row: 1;
-      display: grid;
-      justify-items: center;
-      gap: 34px;
-    }
-    .autumn-hero__logo {
-      width: 224px;
-      padding: 18px;
-      border: 1px solid var(--autumn-border);
-      background: #fffdf9;
-      border-radius: 22px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, .2);
-    }
-    .autumn-hero__logo img {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 194px;
-      object-fit: contain;
+    .autumn-hero__panorama {
+      position: relative;
+      min-height: 360px;
+      background: #e6cdc0 url('img/image(10).png') 32% center / cover no-repeat;
     }
     .home-weather {
-      position: relative;
-      justify-self: end;
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      max-width: calc(100% - 32px);
       display: flex;
       align-items: center;
-      gap: 14px;
-      min-width: 190px;
-      padding: 13px 17px;
-      color: #fff8eb;
-      background: rgba(21, 40, 34, 0.72);
-      border: 1px solid rgba(243, 185, 95, 0.45);
-      border-radius: 18px;
-      box-shadow: 0 10px 30px rgba(0,0,0,.2);
-      backdrop-filter: blur(8px);
+      gap: 9px;
+      padding: 8px 14px;
+      border-radius: 16px;
+      background: rgba(18,38,32,.88);
+      color: white;
+      font-size: .75rem;
     }
-    .home-weather__icon { color: #f3b95f; font-size: 1.8rem; width: 32px; text-align: center; }
-    .home-weather__temp { font: 700 1.65rem/1 'Fraunces', Georgia, serif; }
-    .home-weather__details { display: flex; flex-direction: column; gap: 4px; }
-    .home-weather__condition { font-size: .8rem; font-weight: 700; }
-    .home-weather__place { color: rgba(255,248,235,.72); font-size: .68rem; }
-    .home-weather__credit { position: absolute; right: 8px; bottom: -15px; font-size: 9px; color: rgba(255,248,235,.7); }
-    .home-weather__credit a { color: inherit; text-decoration: underline; }
-    .autumn-hero .eyebrow-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #f8d28c;
-      background: rgba(255, 248, 235, 0.12);
-      border: 1px solid rgba(243, 185, 95, 0.45);
-      padding: 6px 16px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-      backdrop-filter: blur(6px);
+    .home-weather__icon { color: #ffce75; font-size: 1.25rem; }
+    .home-weather__temp { font: 700 1.3rem/1 'Fraunces', Georgia, serif; }
+    .home-weather__details { display: grid; }
+    .home-weather__condition { font-weight: 700; }
+    .home-weather__credit { color: #f5e1bc; font-size: .6875rem; text-decoration: underline; }
+    .autumn-hero__copy {
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      text-align: center;
+      padding: 34px 20px 24px;
+    }
+    .autumn-hero__logo {
+      position: relative;
+      width: 168px;
+      aspect-ratio: 1.5;
+      border-radius: 18px;
+      overflow: hidden;
+      background: white;
+      box-shadow: 0 4px 20px #39260d1a;
+      margin-bottom: 18px;
+    }
+    /* Ritaglio dei margini bianchi del file originale. */
+    .autumn-hero__logo img {
+      width: 113%;
+      max-width: none;
+      position: absolute;
+      left: -7%;
+      top: 50%;
+      transform: translateY(-48%);
     }
     .autumn-hero h1 {
-      max-width: 780px;
-      font-family: 'Fraunces', Georgia, serif;
-      font-weight: 700;
-      font-size: clamp(2.75rem, 6vw, 4.9rem);
-      line-height: 0.96;
-      margin: 0;
-      letter-spacing: -0.03em;
-      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+      font: 700 clamp(2.4rem, 4vw, 4rem)/1.04 'Fraunces', Georgia, serif;
+      letter-spacing: -.035em;
     }
     .autumn-hero h1 em {
       display: block;
-      color: #f3b95f;
+      font-size: .84em;
       font-weight: 600;
-      font-style: italic;
-      margin-top: 4px;
+      color: #ac411b;
     }
     .autumn-hero__lede {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: clamp(1.1rem, 2vw, 1.38rem);
-      line-height: 1.4;
-      margin: 20px 0 26px;
-      color: #fdf5e8;
-      max-width: 540px;
+      font-size: 1rem;
+      color: var(--autumn-muted);
+      margin: 14px auto 20px;
+      text-wrap: balance;
     }
     .autumn-hero__actions {
+      width: min(100%, 340px);
       display: flex;
-      gap: 14px;
-      align-items: center;
       flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px 22px;
+      font-weight: 800;
+      font-size: .9rem;
     }
     .autumn-hero__actions button {
+      min-height: 44px;
       display: inline-flex;
       align-items: center;
-      gap: 11px;
-      border-radius: 999px;
-      padding: 13px 26px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      transition: all 0.25s ease;
+      justify-content: center;
+      gap: 8px;
     }
-    .button-primary {
-      background: linear-gradient(135deg, #c85220 0%, #9e3810 100%);
+    .autumn-hero__actions .button-primary {
+      flex-basis: 100%;
+      border-radius: 14px;
+      background: var(--autumn-rust);
       color: white;
-      box-shadow: 0 8px 24px rgba(43, 20, 13, 0.45);
-      border: 1px solid rgba(255, 214, 165, 0.3);
+      min-height: 50px;
+      font-size: 1rem;
+      gap: 14px;
     }
-    .button-primary:hover {
-      background: linear-gradient(135deg, #d95f2b 0%, #b44316 100%);
-      transform: translateY(-2px);
-    }
+    .autumn-hero__actions .button-primary:hover { background: var(--autumn-rust-hover); }
+    .autumn-hero__actions .button-secondary i { color: var(--autumn-rust); }
+    .autumn-hero__actions .button-secondary:hover { text-decoration: underline; }
     .direttivo-story-link {
       display: inline-flex;
       align-items: center;
@@ -487,26 +446,6 @@
       color: #fff;
       font-size: .85rem;
     }
-    .button-outline {
-      border: 1.5px solid #f2c369;
-      color: #fff9ef;
-      background: rgba(24, 32, 22, 0.48);
-      backdrop-filter: blur(6px);
-    }
-    .button-outline:hover {
-      background: rgba(242, 195, 105, 0.2);
-      transform: translateY(-2px);
-    }
-    .autumn-hero__actions .button-gold {
-      background: linear-gradient(135deg, #ffdb70, #dca015);
-      border: 1px solid #ffdb70;
-      color: #2b1b05;
-    }
-    .autumn-hero__actions .button-gold:hover {
-      background: linear-gradient(135deg, #ffe391, #ecb52f);
-      transform: translateY(-2px);
-    }
-
     .home-video {
       max-width: 1340px;
       margin: 28px auto;
@@ -1427,56 +1366,35 @@
     #mobile-menu-btn { min-width: 44px; min-height: 44px; }
     #activity-image-modal { height: 100%; height: 100dvh; padding-top: 72px; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
     @media (max-width: 760px) {
-      .autumn-hero { min-height: 0; background-position: 58% center; }
-      .autumn-hero::before {
-        background: linear-gradient(155deg, rgba(16, 28, 21, .94), rgba(28, 24, 16, .72) 58%, rgba(36, 22, 12, .48));
+      .autumn-hero { grid-template-columns: minmax(0, 1fr); }
+      .autumn-hero__panorama {
+        min-height: clamp(172px, 49vw, 280px);
+        background-position: 12% center;
       }
-      .autumn-hero__inner {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 20px;
-        padding: clamp(24px, 6vw, 36px) clamp(16px, 5vw, 28px) 24px;
-      }
-      .autumn-hero__copy { padding-block: 0; }
-      .autumn-hero__side { grid-column: 1; grid-row: auto; justify-items: start; gap: 0; }
-      .autumn-hero__logo, .autumn-hero .eyebrow-pill { display: none; }
-      .autumn-hero h1 { font-size: clamp(2.125rem, 9.5vw, 3.4rem); line-height: 1.04; }
-      .autumn-hero__lede { font-size: clamp(1rem, 3.5vw, 1.2rem); margin-block: 12px 18px; }
-      .autumn-hero__actions { gap: 8px; }
-      .autumn-hero__actions button { min-height: 48px; padding: 10px 16px; }
-      .home-weather {
-        display: grid;
-        grid-template-columns: auto minmax(0, 1fr) auto;
-        justify-self: start;
-        width: fit-content;
-        min-width: 0;
-        max-width: 100%;
-        gap: 8px;
-        padding: 8px 10px;
-        border-radius: 12px;
-      }
-      .home-weather__icon { font-size: 1.15rem; width: 20px; }
-      .home-weather__details {
-        display: grid;
-        grid-template-columns: auto minmax(0, 1fr);
-        align-items: center;
-        gap: 2px 6px;
-      }
-      .home-weather__temp { font-size: 1.15rem; }
-      .home-weather__condition { font-size: .75rem; }
-      .home-weather__place { grid-column: 1 / -1; font-size: .6875rem; }
-      .home-weather__credit { position: static; text-align: right; font-size: .6875rem; white-space: nowrap; }
+      .autumn-hero__copy { padding: 0 14px 14px; }
+      .autumn-hero__logo { width: clamp(138px, 38vw, 168px); margin: -42px 0 14px; }
+      .autumn-hero h1 { font-size: clamp(2.125rem, 10.2vw, 3.25rem); }
+      .autumn-hero__lede { font-size: .9375rem; max-width: 36ch; margin: 12px auto 16px; }
+      .autumn-hero__actions { gap: 6px clamp(12px, 5vw, 24px); font-size: clamp(.8rem, 3.5vw, .9rem); }
+      .home-weather { top: 10px; right: 10px; padding: 5px 10px; gap: 6px; border-radius: 12px; }
+      .home-weather__details { max-width: 10em; }
+      .home-highlights { margin-top: 20px; padding-inline: 5%; }
+      .news-panel, .event-panel { padding: 0; border: 0; background: transparent; box-shadow: none; }
+      .section-heading { align-items: center; margin-bottom: 10px; padding-bottom: 0; border: 0; }
+      .section-heading p, .section-heading .link-detail { display: none; }
+      .section-heading h2 { font-size: clamp(1.25rem, 5.6vw, 1.65rem); }
+      .section-heading .text-link { padding-inline: 6px; background: transparent; color: #a63e16; }
     }
     @media (max-width: 639px) {
-      .autumn-header .site-header-row { min-height: 64px; height: auto; padding-block: 8px; }
-      .site-brand { gap: 10px; }
+      .autumn-header .site-header-row { min-height: 64px; height: auto; padding-block: 6px; }
+      body:has(#page-home.active) .site-brand > div:first-child { display: none; }
+      .site-brand { gap:      .site-brand { gap: 10px; }
       .site-brand > div:first-child img { width: 40px; height: 40px; }
       .site-brand__copy { min-width: 0; padding-left: 2px; }
       .site-brand__copy > span:first-child { font-size: clamp(.9rem, 4vw, 1.125rem); line-height: 1.12; }
       .site-brand__copy > span:last-child { font-size: .5625rem; letter-spacing: .07em; line-height: 1.4; }
       #mobile-menu { max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px); }
       #mobile-menu .nav-btn { min-height: 48px; white-space: normal; }
-      .autumn-hero__actions button { width: 100%; justify-content: center; }
-      .section-heading { flex-direction: column; align-items: flex-start; }
       .text-link { display: inline-flex; align-items: center; min-height: 44px; white-space: normal; }
       .news-card { align-items: flex-start; gap: 12px; }
       .news-card__thumb { width: 44px; height: 48px; font-size: 18px; }
@@ -1629,38 +1547,32 @@
     <!-- ---------------- PAGE 1: HOME PAGE ---------------- -->
     <section id="page-home" class="page-section active">
       <section class="autumn-hero" aria-label="Pro Loco San Bassano">
-        <div class="autumn-hero__inner">
-          <div class="autumn-hero__copy">
-            <div class="eyebrow-pill">
-              Pro Loco San Bassano APS
+        <div class="autumn-hero__panorama">
+          <aside id="home-weather" class="home-weather" aria-label="Meteo a San Bassano" aria-live="polite">
+            <i class="home-weather__icon fa-solid fa-cloud-sun" aria-hidden="true"></i>
+            <span class="home-weather__temp">--°</span>
+            <div class="home-weather__details">
+              <span class="home-weather__condition">Caricamento…</span>
+              <a class="home-weather__credit" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>
             </div>
-            <h1>Insieme <em>per il nostro territorio</em></h1>
-            <p class="autumn-hero__lede">Cultura, eventi, tradizioni e comunità<br class="hidden sm:block"> a San Bassano.</p>
-            <div class="autumn-hero__actions">
-              <button onclick="navigateTo('attivita')" class="button-primary">
-                <i class="fa-regular fa-calendar-days"></i> Scopri gli eventi <i class="fa-solid fa-arrow-right"></i>
-              </button>
-              <button type="button" onclick="navigateTo('concorso-natale-2026')" class="button-gold">
-                <i class="fa-solid fa-gift fa-sm" aria-hidden="true"></i> Concorso di Natale <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-              </button>
-              <button onclick="navigateTo('storia')" class="button-outline">
-                La nostra storia <i class="fa-solid fa-arrow-right"></i>
-              </button>
-            </div>
+          </aside>
+        </div>
+        <div class="autumn-hero__copy">
+          <div class="autumn-hero__logo">
+            <img src="logo.png" alt="Pro Loco San Bassano APS" fetchpriority="high">
           </div>
-          <div class="autumn-hero__side">
-            <aside id="home-weather" class="home-weather" aria-label="Meteo a San Bassano" aria-live="polite">
-              <i class="home-weather__icon fa-solid fa-cloud-sun" aria-hidden="true"></i>
-              <div class="home-weather__details">
-                <span class="home-weather__temp">--°</span>
-                <span class="home-weather__condition">Meteo in caricamento</span>
-                <span class="home-weather__place">San Bassano (CR)</span>
-              </div>
-              <span class="home-weather__credit">Dati <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></span>
-            </aside>
-            <div class="autumn-hero__logo">
-              <img src="logo.png" alt="Logo Pro Loco San Bassano APS">
-            </div>
+          <h1>Insieme <em>per il nostro territorio</em></h1>
+          <p class="autumn-hero__lede">Cultura, eventi, tradizioni e comunità a San Bassano.</p>
+          <div class="autumn-hero__actions">
+            <button onclick="navigateTo('attivita')" class="button-primary">
+              <i class="fa-regular fa-calendar-days" aria-hidden="true"></i> Scopri gli eventi <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+            <button onclick="navigateTo('concorso-natale-2026')" class="button-secondary">
+              <i class="fa-solid fa-gift" aria-hidden="true"></i> Concorso di Natale
+            </button>
+            <button onclick="navigateTo('storia')" class="button-secondary">
+              La nostra storia <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
           </div>
         </div>
       </section>
@@ -1673,8 +1585,8 @@
               <h2>Comunicazioni</h2>
               <p>Le ultime notizie dalla Pro Loco di San Bassano</p>
             </div>
-            <button onclick="navigateTo('comunicazioni')" class="text-link">
-              Tutte le comunicazioni <i class="fa-solid fa-arrow-right"></i>
+            <button onclick="navigateTo('comunicazioni')" class="text-link" aria-label="Tutte le comunicazioni">
+              Tutte<span class="link-detail">&nbsp;le comunicazioni</span> <i class="fa-solid fa-arrow-right"></i>
             </button>
           </div>
           <div id="home-comunicazioni-list" class="news-list">
@@ -1691,8 +1603,8 @@
               <h2>Prossimi eventi</h2>
               <p>Scopri gli eventi in programma</p>
             </div>
-            <button onclick="navigateTo('attivita')" class="text-link">
-              Tutti gli eventi <i class="fa-solid fa-arrow-right"></i>
+            <button onclick="navigateTo('attivita')" class="text-link" aria-label="Tutti gli eventi">
+              Tutti<span class="link-detail">&nbsp;gli eventi</span> <i class="fa-solid fa-arrow-right"></i>
             </button>
           </div>
 
