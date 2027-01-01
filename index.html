@@ -1361,27 +1361,6 @@
       }
     }
     @media (max-width: 600px) {
-      .autumn-hero {
-        min-height: 420px;
-        background-position: 58% center;
-      }
-      .autumn-hero__inner {
-        padding-inline: 20px;
-      }
-      .home-weather {
-        min-width: 0;
-        gap: 8px;
-        padding: 9px 11px;
-        border-radius: 14px;
-      }
-      .home-weather__icon { font-size: 1.35rem; width: 24px; }
-      .home-weather__temp { font-size: 1.25rem; }
-      .home-weather__condition { font-size: .68rem; }
-      .home-weather__place { font-size: .6rem; }
-      .autumn-hero__actions button {
-        padding: 12px 18px;
-        font-size: 0.82rem;
-      }
       .home-highlights {
         padding: 0 14px 32px;
         gap: 16px;
@@ -1448,25 +1427,55 @@
     #mobile-menu-btn { min-width: 44px; min-height: 44px; }
     #activity-image-modal { height: 100%; height: 100dvh; padding-top: 72px; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
     @media (max-width: 760px) {
-      .autumn-hero__inner { grid-template-columns: minmax(0, 1fr); }
-      .autumn-hero__side { grid-column: 1; justify-self: end; }
-      .autumn-hero__copy { padding-block: 0 16px; }
-      .autumn-hero__logo { width: 136px; padding: 10px; }
-      .autumn-hero__logo img { max-height: 114px; }
+      .autumn-hero { min-height: 0; background-position: 58% center; }
+      .autumn-hero::before {
+        background: linear-gradient(155deg, rgba(16, 28, 21, .94), rgba(28, 24, 16, .72) 58%, rgba(36, 22, 12, .48));
+      }
+      .autumn-hero__inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+        padding: clamp(24px, 6vw, 36px) clamp(16px, 5vw, 28px) 24px;
+      }
+      .autumn-hero__copy { padding-block: 0; }
+      .autumn-hero__side { grid-column: 1; grid-row: auto; justify-items: start; gap: 0; }
+      .autumn-hero__logo, .autumn-hero .eyebrow-pill { display: none; }
+      .autumn-hero h1 { font-size: clamp(2.125rem, 9.5vw, 3.4rem); line-height: 1.04; }
+      .autumn-hero__lede { font-size: clamp(1rem, 3.5vw, 1.2rem); margin-block: 12px 18px; }
+      .autumn-hero__actions { gap: 8px; }
+      .autumn-hero__actions button { min-height: 48px; padding: 10px 16px; }
+      .home-weather {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        justify-self: start;
+        width: fit-content;
+        min-width: 0;
+        max-width: 100%;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 12px;
+      }
+      .home-weather__icon { font-size: 1.15rem; width: 20px; }
+      .home-weather__details {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        gap: 2px 6px;
+      }
+      .home-weather__temp { font-size: 1.15rem; }
+      .home-weather__condition { font-size: .75rem; }
+      .home-weather__place { grid-column: 1 / -1; font-size: .6875rem; }
+      .home-weather__credit { position: static; text-align: right; font-size: .6875rem; white-space: nowrap; }
     }
     @media (max-width: 639px) {
+      .autumn-header .site-header-row { min-height: 64px; height: auto; padding-block: 8px; }
       .site-brand { gap: 10px; }
-      .site-brand > div:first-child img { height: 48px; }
+      .site-brand > div:first-child img { width: 40px; height: 40px; }
       .site-brand__copy { min-width: 0; padding-left: 2px; }
       .site-brand__copy > span:first-child { font-size: clamp(.9rem, 4vw, 1.125rem); line-height: 1.12; }
       .site-brand__copy > span:last-child { font-size: .5625rem; letter-spacing: .07em; line-height: 1.4; }
-      #mobile-menu { max-height: calc(100dvh - 80px); }
+      #mobile-menu { max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px); }
       #mobile-menu .nav-btn { min-height: 48px; white-space: normal; }
-      .autumn-hero__inner { padding: 16px 20px 24px; }
-      .autumn-hero h1 { font-size: clamp(2.25rem, 10vw, 3.4rem); line-height: 1.05; }
-      .autumn-hero .eyebrow-pill { font-size: .65rem; letter-spacing: .12em; padding-inline: 12px; }
-      .autumn-hero__actions { gap: 12px; }
-      .autumn-hero__actions button { width: 100%; min-height: 48px; justify-content: center; font-size: .9375rem; }
+      .autumn-hero__actions button { width: 100%; justify-content: center; }
       .section-heading { flex-direction: column; align-items: flex-start; }
       .text-link { display: inline-flex; align-items: center; min-height: 44px; white-space: normal; }
       .news-card { align-items: flex-start; gap: 12px; }
@@ -1566,7 +1575,7 @@
   <!-- ================= HEADER & NAVIGATION ================= -->
   <header class="autumn-header sticky top-0 z-50">
     <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center gap-3 h-20 sm:h-24">
+      <div class="site-header-row flex justify-between items-center gap-3 h-20 sm:h-24">
         
         <!-- Logo & Title -->
         <a href="#home" onclick="navigateTo('home')" class="site-brand flex items-center gap-3.5 group min-w-0">
@@ -1621,20 +1630,6 @@
     <section id="page-home" class="page-section active">
       <section class="autumn-hero" aria-label="Pro Loco San Bassano">
         <div class="autumn-hero__inner">
-          <div class="autumn-hero__side">
-            <aside id="home-weather" class="home-weather" aria-label="Meteo a San Bassano" aria-live="polite">
-              <i class="home-weather__icon fa-solid fa-cloud-sun" aria-hidden="true"></i>
-              <div class="home-weather__details">
-                <span class="home-weather__temp">--°</span>
-                <span class="home-weather__condition">Meteo in caricamento</span>
-                <span class="home-weather__place">San Bassano (CR)</span>
-              </div>
-              <span class="home-weather__credit">Dati <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></span>
-            </aside>
-            <div class="autumn-hero__logo">
-              <img src="logo.png" alt="Logo Pro Loco San Bassano APS">
-            </div>
-          </div>
           <div class="autumn-hero__copy">
             <div class="eyebrow-pill">
               Pro Loco San Bassano APS
@@ -1651,6 +1646,20 @@
               <button onclick="navigateTo('storia')" class="button-outline">
                 La nostra storia <i class="fa-solid fa-arrow-right"></i>
               </button>
+            </div>
+          </div>
+          <div class="autumn-hero__side">
+            <aside id="home-weather" class="home-weather" aria-label="Meteo a San Bassano" aria-live="polite">
+              <i class="home-weather__icon fa-solid fa-cloud-sun" aria-hidden="true"></i>
+              <div class="home-weather__details">
+                <span class="home-weather__temp">--°</span>
+                <span class="home-weather__condition">Meteo in caricamento</span>
+                <span class="home-weather__place">San Bassano (CR)</span>
+              </div>
+              <span class="home-weather__credit">Dati <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></span>
+            </aside>
+            <div class="autumn-hero__logo">
+              <img src="logo.png" alt="Logo Pro Loco San Bassano APS">
             </div>
           </div>
         </div>
